@@ -3,7 +3,6 @@ import java.time.format.DateTimeParseException;
 import java.util.NoSuchElementException;
 import java.util.Scanner;
 
-
 /**
  * InventoryApp (main class)
  *
@@ -76,7 +75,7 @@ public class InventoryApp {
         System.out.println("==========================================");
     }
 
-    // MENU FLOWS=============================================
+    //menu flows
     private static void addProductFlow() {
         System.out.println("\n--- Add Product ---");
         System.out.println("Category:");
@@ -102,7 +101,7 @@ public class InventoryApp {
         int quantity = readInt(sc, "Starting quantity: ", 0, MAX_AMOUNT);
         int reorderLevel = readInt(sc, "Reorder level: ", 0, MAX_AMOUNT);
 
-        // NOTE: the Product constructors take (name, id, ...) in that order.
+        //NOTE: the Product constructors take(name, id, ...) in that order
         Product product;
         switch (category) {
             case 1:
@@ -180,7 +179,7 @@ public class InventoryApp {
         double price = readDoubleOrKeep("New price", product.getUnitPrice());
         int reorderLevel = readIntOrKeep("New reorder level", product.getReorderLevel());
 
-        // Category-specific field. The array is {fieldName, newValue}.
+        //category-specific field. The array is {fieldName, newValue}.
         System.out.println("Category-specific field you can change:");
         System.out.println("  food: targetAnimal, weightKg | medicine: dosageMg, expirationDate");
         System.out.println("  toy: durability | accessory: material");
@@ -345,7 +344,7 @@ public class InventoryApp {
     }
 
 
-    // DISPLAY HELPERS================================================================
+    // display helpers ================================================================
     //prints an aligned table. Details come from each product's own getDetails()
     private static void printProducts(Product[] list) {
         if (list == null || list.length == 0) {
@@ -379,7 +378,7 @@ public class InventoryApp {
         System.out.println("----------------------------------------------------------------------------------------------------");
     }
 
-    // INPUT HELPERS (each one keeps asking until the input is valid)==========================================
+    //input helpers (each one keeps asking until the input is valid)==========================================
     //whole number between min and max (inclusive)
     private static int readInt(Scanner sc, String prompt, int min, int max) {
         while (true) {
